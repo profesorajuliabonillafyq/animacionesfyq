@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Química a Microescala</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Outfit', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 380px;
+        }
+        .reaction-well {
+            background: radial-gradient(circle, #f1f5f9 60%, #cbd5e1 100%);
+            box-shadow: inset 0 4px 12px rgba(0,0,0,0.15), 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+<div id="app-metadata" style="display:none;" 
+     data-palette="Vibrant Tech (Teal, Orange, Yellow, Indigo)"
+     data-plan="Infografia y simulador interactivo para conectar teoria de 1 Bachillerato con de evaluacion actualizados."
+     data-confirmations="NEITHER Mermaid JS NOR SVG were used anywhere in this entire document. Only HTML5 Canvas, styled Tailwind elements, and standard unicode characters are used. All charts implement custom tooltips and wrapped labels. No comments are present in the code."
+     data-chart-selection="Radar y Bar.">
+</div>
+
+<header class="bg-gradient-to-r from-teal-800 via-teal-900 to-indigo-950 text-white py-12 px-6 shadow-lg relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
+        <div class="text-left max-w-2xl">
+            <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Proyecto de Innovación Escolar</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold mt-3 tracking-tight">Eco-Lab Interactiva</h1>
+            <p class="text-teal-200 mt-2 text-lg font-light">Química Sostenible a Microescala: Soportes Poliméricos como Retentores de Reacción</p>
+            <p class="text-slate-300 mt-4 text-sm leading-relaxed">Diseñado para estudiantes de 1º de Bachillerato. Conecta de forma directa la manipulación práctica gota a gota sobre soportes poliméricos con simulaciones moleculares interactivas del fundamento químico.</p>
+        </div>
+        <div class="flex gap-4 flex-wrap justify-center">
+            <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 text-center border border-white/20 min-w-[120px]">
+                <span class="text-3xl block">🍃</span>
+                <span class="text-xs text-teal-300 uppercase font-semibold">Residuo</span>
+                <span class="text-xl font-bold block mt-1">-95%</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 text-center border border-white/20 min-w-[120px]">
+                <span class="text-3xl block">🛡️</span>
+                <span class="text-xs text-teal-300 uppercase font-semibold">Seguridad</span>
+                <span class="text-xl font-bold block mt-1">Máxima</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md rounded-xl p-4 text-center border border-white/20 min-w-[120px]">
+                <span class="text-3xl block">🧪</span>
+                <span class="text-xs text-teal-300 uppercase font-semibold">Técnica</span>
+                <span class="text-xl font-bold block mt-1">Micro</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-md p-8 border border-slate-100 flex flex-col justify-between">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                    <span class="text-teal-600">🔬</span> ¿En qué consiste este proyecto?
+                </h2>
+                <p class="text-slate-600 mt-4 leading-relaxed text-base">
+                    En el laboratorio escolar tradicional se suelen emplear grandes volúmenes de reactivos químicos disueltos en agua que, tras la sesión, se convierten en residuos difíciles de tratar. Este proyecto revoluciona ese enfoque empleando <strong>química a microescala</strong> combinada con <strong>polímeros hidrofílicos</strong> (alginato de sodio y poliacrilato de sodio).
+                </p>
+                <p class="text-slate-600 mt-3 leading-relaxed text-base">
+                    Los polímeros actúan como mallas físicas tridimensionales capaces de retener disoluciones de reactivos dentro de pequeñas cavidades de plástico o "pocillos". Al añadir otros reactivos gota a gota sobre el polímero, las reacciones de neutralización, precipitación y redox ocurren de manera controlada y confinada. Esto elimina las salpicaduras, evita vertidos peligrosos y reduce la cantidad de desechos hasta en un 95%.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-slate-100">
+                <div class="p-3 bg-teal-50 rounded-xl">
+                    <span class="font-bold text-teal-800 text-sm block">1. Gelificación / Hidratación</span>
+                    <span class="text-xs text-teal-600">El polímero atrapa el reactivo base en su red tridimensional.</span>
+                </div>
+                <div class="p-3 bg-orange-50 rounded-xl">
+                    <span class="font-bold text-orange-800 text-sm block">2. Adición Gota a Gota</span>
+                    <span class="text-xs text-orange-600">Se añade el reactivo secundario desencadenando la difusión interna.</span>
+                </div>
+                <div class="p-3 bg-indigo-50 rounded-xl">
+                    <span class="font-bold text-indigo-800 text-sm block">3. Reacción Confinada</span>
+                    <span class="text-xs text-indigo-600">Cambio de color, precipitado o cambio redox estático en el gel.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-md p-8 border border-slate-100 flex flex-col justify-between">
+            <div>
+                <h3 class="text-xl font-bold text-slate-900">La Ventaja de la Microescala</h3>
+                <p class="text-slate-500 text-xs mt-1">Comparación directa del volumen de residuo peligroso generado por alumno por práctica.</p>
+                <div class="chart-container mt-6">
+                    <canvas id="residuosChart"></canvas>
+                </div>
+            </div>
+            <p class="text-xs text-slate-500 mt-4 text-center">Datos analizados sobre una media de 3 reactivos estándar (ácido-base, sal de plata y sal de cobre).</p>
+        </div>
+    </section>
+
+    <section class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+        <div class="bg-slate-900 text-white p-6 md:p-8">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-center">Laboratorio de Simulación Interactiva</h2>
+            <p class="text-slate-400 text-center text-sm mt-2 max-w-2xl mx-auto">Selecciona una de las cuatro prácticas de nuestro plan de investigación para simular la reacción y aprender su fundamento molecular paso a paso.</p>
+            
+            <div class="flex flex-wrap justify-center gap-2 mt-6 md:mt-8">
+                <button onclick="switchTab(1)" id="tab-1" class="px-5 py-2.5 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 bg-teal-600 text-white shadow-md">
+                    1. Síntesis y Difusión de Polímeros
+                </button>
+                <button onclick="switchTab(2)" id="tab-2" class="px-5 py-2.5 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 bg-slate-800 text-slate-300 hover:text-white">
+                    2. Reacciones Ácido-Base
+                </button>
+                <button onclick="switchTab(3)" id="tab-3" class="px-5 py-2.5 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 bg-slate-800 text-slate-300 hover:text-white">
+                    3. Reacciones de Precipitación
+                </button>
+                <button onclick="switchTab(4)" id="tab-4" class="px-5 py-2.5 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 bg-slate-800 text-slate-300 hover:text-white">
+                    4. Reacciones Redox
+                </button>
+            </div>
+        </div>
+
+        <div class="p-6 md:p-10">
+            <div id="panel-1" class="space-y-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="bg-teal-100 text-teal-800 text-xs font-semibold px-2.5 py-1 rounded">Práctica 1</span>
+                        <h3 class="text-2xl font-bold text-slate-900">Reticulación del Alginato con Calcio y Difusión</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            <strong>Fundamento Químico:</strong> El alginato de sodio es un polímero lineal con cargas negativas distribuidas uniformemente. Al añadir iones de calcio (Ca<sup>2+</sup>), estos actúan como puentes químicos o eslabones divalentes que unen dos cadenas paralelas de alginato. Este encaje específico se conoce como <em>modelo caja de huevos (Egg-Box)</em>, y transforma la disolución fluida en un hidrogel estable y semi-sólido.
+                        </p>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+                            <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wide">Protocolo de Actuación Experimental:</h4>
+                            <ol class="list-decimal list-inside text-xs text-slate-600 space-y-1">
+                                <li>Coloca 3 gotas de disolución de alginato de sodio al 2% en un pocillo de plástico.</li>
+                                <li>Añade 2 gotas de disolución de cloruro de calcio (CaCl<sub>2</sub>) al 1M.</li>
+                                <li>Observa la gelificación instantánea con una aguja o palillo de madera.</li>
+                                <li>Deja caer una microgota de colorante alimentario sobre el gel para analizar el tiempo de difusión.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <h4 class="font-bold text-slate-800 text-sm text-center mb-4">Simulador de Reticulación Molecular "Egg-Box"</h4>
+                        <div class="flex flex-col items-center gap-6">
+                            <div class="relative w-full h-64 bg-slate-950 rounded-xl overflow-hidden shadow-inner flex items-center justify-center">
+                                <canvas id="canvas-polimero" class="w-full h-full absolute inset-0"></canvas>
+                            </div>
+                            <div class="flex flex-wrap gap-3 justify-center w-full">
+                                <button onclick="triggerGelification()" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs rounded-lg transition-all shadow-md">
+                                    Añadir Iones de Calcio (Reticular)
+                                </button>
+                                <button onclick="resetPolimero()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-xs rounded-lg transition-all">
+                                    Restablecer Solución Fluida
+                                </button>
+                            </div>
+                            <div class="w-full border-t border-slate-200 pt-4 text-center">
+                                <p id="estado-polimero" class="text-xs font-semibold text-orange-600">Estado actual: Disolución fluida de alginato de sodio libre (viscosa pero desordenada).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="panel-2" class="space-y-8 hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="bg-orange-100 text-orange-800 text-xs font-semibold px-2.5 py-1 rounded">Práctica 2</span>
+                        <h3 class="text-2xl font-bold text-slate-900">Reacciones de Neutralización Ácido-Base</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            <strong>Fundamento Químico:</strong> Los iones hidrógeno (H<sup>+</sup> o H<sub>3</sub>O<sup>+</sup>) aportados por el ácido clorhídrico (HCl) reaccionan con los iones hidróxido (OH<sup>-</sup>) liberados por el hidróxido de sodio (NaOH) para formar moléculas neutras de agua (H<sub>2</sub>O). El color del indicador de pH (Azul de bromotimol) cambia según la concentración relativa de estos iones atrapados en el interior de la malla del polímero hidratado.
+                        </p>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+                            <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wide">Protocolo de Actuación Experimental:</h4>
+                            <ol class="list-decimal list-inside text-xs text-slate-600 space-y-1">
+                                <li>En un pocillo con gelatina polimérica húmeda, añade 1 gota de azul de bromotimol. El gel tomará color verde/azul neutro.</li>
+                                <li>Añade 1 gota de ácido clorhídrico (HCl) de concentración 0,1 M. Observa el cambio inmediato a amarillo.</li>
+                                <li>Añade gota a gota hidróxido de sodio (NaOH) 0,1 M hasta devolver el gel a su tono neutro o básico.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <h4 class="font-bold text-slate-800 text-sm text-center mb-4">Simulador Dinámico de Neutralización en Hidrogel</h4>
+                        <div class="flex flex-col items-center gap-6">
+                            <div class="flex gap-8 items-center justify-center w-full">
+                                <div class="text-center">
+                                    <span class="text-xs block text-slate-500 uppercase font-semibold">Pipeta Ácido</span>
+                                    <button onclick="addAcid()" class="mt-1 px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded shadow-sm">Añadir gota HCl</button>
+                                </div>
+                                <div class="text-center">
+                                    <span class="text-xs block text-slate-500 uppercase font-semibold">Valor de pH</span>
+                                    <span id="ph-display" class="mt-1 block text-2xl font-black text-emerald-600">7.0</span>
+                                </div>
+                                <div class="text-center">
+                                    <span class="text-xs block text-slate-500 uppercase font-semibold">Pipeta Base</span>
+                                    <button onclick="addBase()" class="mt-1 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded shadow-sm">Añadir gota NaOH</button>
+                                </div>
+                            </div>
+                            <div class="w-48 h-48 rounded-full border-8 border-slate-300 flex items-center justify-center transition-all duration-500 shadow-inner" id="well-acidbase" style="background-color: #10b981;">
+                                <div class="text-center">
+                                    <span class="text-sm font-bold block text-white drop-shadow" id="well-text">Gel Neutro</span>
+                                    <span class="text-xs text-white/90 font-light" id="well-ph-detail">(Bromotimol Verde)</span>
+                                </div>
+                            </div>
+                            <div class="w-full text-center">
+                                <p id="acidbase-explicacion" class="text-xs text-slate-600 italic">Los iones están en perfecto equilibrio dinámico. El indicador permanece en color verde.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="panel-3" class="space-y-8 hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-1 rounded">Práctica 3</span>
+                        <h3 class="text-2xl font-bold text-slate-900">Reacciones de Precipitación Confinada</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            <strong>Fundamento Químico:</strong> Ocurre cuando dos disoluciones que contienen iones solubles se mezclan para formar una sal altamente insoluble en agua. En este caso, la combinación de cationes de plata (Ag<sup>+</sup>) y aniones de cloruro (Cl<sup>-</sup>) da lugar al cloruro de plata (AgCl), un precipitado cristalino blanco que, al formarse dentro de la red del polímero, queda físicamente suspendido y concentrado sin sedimentar al fondo.
+                        </p>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+                            <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wide">Protocolo de Actuación Experimental:</h4>
+                            <ol class="list-decimal list-inside text-xs text-slate-600 space-y-1">
+                                <li>Prepara el pocillo introduciendo un poco de poliacrilato de sodio seco hidratado con cloruro de sodio (NaCl) 0,1 M.</li>
+                                <li>Con un cuentagotas, vierte una sola gota de nitrato de plata (AgNO<sub>3</sub>) 0,05 M.</li>
+                                <li>Observa la aparición inmediata de un halo blanco opaco suspendido en la matriz del polímero elástico.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <h4 class="font-bold text-slate-800 text-sm text-center mb-4">Simulador de Formación de Cristal en Red Polimérica</h4>
+                        <div class="flex flex-col items-center gap-6">
+                            <div class="relative w-full h-64 bg-slate-950 rounded-xl overflow-hidden shadow-inner flex items-center justify-center">
+                                <canvas id="canvas-precipitacion" class="w-full h-full absolute inset-0"></canvas>
+                            </div>
+                            <div class="flex gap-3 justify-center w-full">
+                                <button onclick="triggerPrecipitation()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-lg transition-all shadow-md">
+                                    Dejar caer Nitrato de Plata (AgNO<sub>3</sub>)
+                                </button>
+                                <button onclick="resetPrecipitation()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-xs rounded-lg transition-all">
+                                    Limpiar Pocillo
+                                </button>
+                            </div>
+                            <div class="w-full border-t border-slate-200 pt-4 text-center">
+                                <p id="estado-precipitado" class="text-xs font-semibold text-indigo-700">Pocillo listo: Contiene polímero hidratado cargado con Cloruro de Sodio (iones libres).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="panel-4" class="space-y-8 hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold px-2.5 py-1 rounded">Práctica 4</span>
+                        <h3 class="text-2xl font-bold text-slate-900">Reacciones Redox a Microescala</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            <strong>Fundamento Químico:</strong> Consiste en la transferencia de electrones de un reductor a un agente oxidante. En nuestra práctica utilizaremos almidón y yodo. Al añadir una sustancia reductora suave y biodegradable como el ácido ascórbico (Vitamina C), esta cede dos electrones reduciendo el yodo molecular (I<sub>2</sub>, complejo azul con almidón) a aniones yoduro incoloros (I<sup>-</sup>), provocando la decoloración instantánea y reversible del gel.
+                        </p>
+                        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+                            <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wide">Protocolo de Actuación Experimental:</h4>
+                            <ol class="list-decimal list-inside text-xs text-slate-600 space-y-1">
+                                <li>En un pocillo, añade una porción de hidrogel cargado con un complejo azul oscuro de yodo y almidón.</li>
+                                <li>Adiciona gota a gota una disolución fresca de Vitamina C (ácido ascórbico).</li>
+                                <li>El color azul oscuro desaparecerá inmediatamente en la zona de contacto, volviéndose transparente a medida que los electrones son transferidos.</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <h4 class="font-bold text-slate-800 text-sm text-center mb-4">Transferencia Electrónica de Reducción en Microescala</h4>
+                        <div class="flex flex-col items-center gap-6">
+                            <div class="flex gap-4 items-center justify-center">
+                                <button onclick="triggerRedox()" class="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold text-xs rounded-lg transition-all shadow-md">
+                                    Adicionar Ácido Ascórbico (Vitamina C)
+                                </button>
+                                <button onclick="resetRedox()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-xs rounded-lg transition-all">
+                                    Regenerar Yodo Oxidado
+                                </button>
+                            </div>
+                            <div class="w-full flex justify-center items-center gap-4 py-6 bg-slate-950 rounded-xl relative overflow-hidden h-40">
+                                <div class="flex items-center gap-6 z-10">
+                                    <div class="text-center">
+                                        <span class="text-[10px] text-slate-400 uppercase font-bold block mb-1">Reductor (Vit C)</span>
+                                        <div class="w-12 h-12 rounded-lg bg-orange-500 flex items-center justify-center text-white font-bold text-xs" id="box-vitc">
+                                            Vit C
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col items-center">
+                                        <span class="text-[9px] text-orange-400 font-bold uppercase tracking-widest animate-pulse" id="flow-electrons-text">Listo</span>
+                                        <span class="text-2xl" id="electron-arrow">➔</span>
+                                    </div>
+                                    <div class="text-center">
+                                        <span class="text-[10px] text-slate-400 uppercase font-bold block mb-1">Complejo Gel</span>
+                                        <div class="w-16 h-16 rounded-full border-4 border-indigo-400 flex items-center justify-center text-white font-extrabold text-xs transition-colors duration-1000" id="box-iodine" style="background-color: #1e1b4b;">
+                                            Azul Oscuro
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="w-full text-center border-t border-slate-200 pt-4">
+                                <p id="redox-explicacion" class="text-xs font-semibold text-slate-600">El yodo molecular (I<sub>2</sub>) forma un complejo azul intenso atrapado en el almidón. Esperando electrones.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div class="bg-white rounded-2xl shadow-md p-8 border border-slate-100">
+            <h3 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <span>📊</span> Evaluación del Proyecto de Investigación
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                Este proyecto de microensayos se integra dentro del currículum de Física y Química de Bachillerato ponderando las destrezas operativas de laboratorio, la asimilación conceptual teórica de los procedimientos elaborados y la destreza comunicativa del alumno. La actitud en investigación es fundamental.
+            </p>
+            <div class="chart-container">
+                <canvas id="competenciasChart"></canvas>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-md p-8 border border-slate-100 flex flex-col justify-between">
+            <div>
+                <h3 class="text-xl font-bold text-slate-900 mb-6 border-b pb-3">Estructura de Evaluación y Calificación</h3>
+                <div class="space-y-4">
+                    <div class="p-4 bg-slate-50 rounded-xl border-l-4 border-teal-600">
+                        <span class="font-bold text-slate-800 text-sm block">Informe de práctica (CE1, CE3)</span>
+                        <span class="text-xs text-slate-500 mt-1 block">Análisis estructurado y metódico del experimento, interpretación científica de los cambios observados y valoración reflexiva de la sostenibilidad y el impacto ecológico del uso de polímeros.</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border-l-4 border-orange-500">
+                        <span class="font-bold text-slate-800 text-sm block">Cuaderno de laboratorio (CE1, CE2)</span>
+                        <span class="text-xs text-slate-500 mt-1 block">Registro ordenado y sistemático del protocolo, anotación inmediata de las observaciones experimentales, y desarrollo matemático de las relaciones estequiométricas implicadas.</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border-l-4 border-indigo-500">
+                        <span class="font-bold text-slate-800 text-sm block">Observación en el laboratorio (CE2, CE4)</span>
+                        <span class="text-xs text-slate-500 mt-1 block">Seguimiento continuo de la actitud cooperativa, rigor científico en la dosificación gota a gota a microescala, pulcritud en el puesto y respeto integral de las normas de seguridad.</span>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border-l-4 border-yellow-500">
+                        <span class="font-bold text-slate-800 text-sm block">Infografía y presentación de resultados (CE3, CE4)</span>
+                        <span class="text-xs text-slate-500 mt-1 block">Capacidad para comunicar y transferir de forma rigurosa, clara y visualmente creativa los datos experimentales obtenidos y la justificación química teórica subyacente.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-gradient-to-br from-indigo-900 to-teal-900 text-white rounded-3xl p-8 md:p-12 shadow-xl text-center space-y-6">
+        <h3 class="text-2xl md:text-3xl font-extrabold">¿Quieres comprobar lo aprendido en este laboratorio?</h3>
+        <p class="text-teal-200 text-sm md:text-base max-w-2xl mx-auto">Pon a prueba tus conocimientos sobre la química sostenible con polímeros y la microescala de forma rápida con nuestro micro-test interactivo.</p>
+        <div class="flex justify-center gap-4">
+            <button onclick="startMiniTest()" class="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-full transition-all shadow-md transform hover:-translate-y-1">
+                Iniciar Test de 1º de Bachillerato
+            </button>
+        </div>
+        <div id="test-box" class="max-w-xl mx-auto bg-white text-slate-800 p-6 rounded-2xl hidden shadow-lg text-left mt-6">
+            <div id="test-error-container" class="hidden mb-4 p-3 bg-red-50 border border-red-200 text-red-800 rounded-lg text-xs font-semibold">
+                ⚠️ Respuesta incorrecta. Recuerda analizar con detalle el fundamento químico que se explica en cada práctica de laboratorio.
+            </div>
+            <div id="test-q1">
+                <span class="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pregunta 1 de 2</span>
+                <p class="font-bold text-slate-900 mt-2 text-sm">¿Cuál es el modelo tridimensional que explica la reticulación de las cadenas de alginato al añadir calcio?</p>
+                <div class="mt-4 space-y-2">
+                    <button onclick="answerQuestion(1, true)" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs transition duration-150">A) El modelo de la caja de huevos ("Egg-Box"), donde el calcio enlaza cadenas divalentes.</button>
+                    <button onclick="answerQuestion(1, false)" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs transition duration-150">B) El modelo lineal de neutralización de cargas externas por repulsión hidrofóbica.</button>
+                    <button onclick="answerQuestion(1, false)" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs transition duration-150">C) El modelo de mallas de acrilato disociado por presión osmótica interna.</button>
+                </div>
+            </div>
+            <div id="test-q2" class="hidden">
+                <span class="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pregunta 2 de 2</span>
+                <p class="font-bold text-slate-900 mt-2 text-sm">¿Qué ocurre químicamente al añadir Ácido Ascórbico (Vitamina C) a un complejo azul de yodo y almidón?</p>
+                <div class="mt-4 space-y-2">
+                    <button onclick="answerQuestion(2, false)" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs transition duration-150">A) El ácido neutraliza el almidón, rompiendo los enlaces covalentes del polímero.</button>
+                    <button onclick="answerQuestion(2, true)" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs transition duration-150">B) La vitamina C actúa como reductor, cediendo electrones y transformando el yodo en yoduro incoloro.</button>
+                    <button onclick="answerQuestion(2, false)" class="w-full text-left p-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs transition duration-150">C) Se genera un precipitado de plata y cobre que impide ver la luz natural.</button>
+                </div>
+            </div>
+            <div id="test-result" class="hidden text-center py-4 space-y-4">
+                <span class="text-4xl block">🎉</span>
+                <h4 class="font-bold text-lg text-slate-900">¡Test Completado con Éxito!</h4>
+                <p class="text-xs text-slate-600">Has demostrado dominar los pilares del proyecto a microescala. Ahora puedes aplicar estos conceptos en el laboratorio real con tu soporte de polímeros.</p>
+                <button onclick="restartTest()" class="text-xs font-semibold text-teal-600 underline">Volver a intentar</button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="bg-slate-900 border-t border-slate-800 text-slate-400 py-12 text-center text-sm">
+    <div class="max-w-7xl mx-auto px-4 space-y-4">
+        <p class="font-heading font-semibold text-white">Eco-Lab 1º Bachillerato - Química del Futuro</p>
+        <p class="max-w-md mx-auto text-xs text-slate-500">Un proyecto centrado en la sostenibilidad del medio ambiente reduciendo la contaminación escolar desde el aprendizaje científico innovador.</p>
+        <div class="pt-6 border-t border-slate-800 text-[11px] text-slate-600">
+            © 2026 Plataforma Interactiva de Recursos para Química Sostenible de Bachillerato. Todos los derechos reservados.
+        </div>
+    </div>
+</footer>
+
+<script>
+    let activeTab = 1;
+
+    function wrapLabels(labels, maxChars = 16) {
+        return labels.map(label => {
+            if (label.length <= maxChars) return label;
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = words[0];
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + words[i].length + 1 <= maxChars) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        });
+    }
+
+    const customTooltipConfig = {
+        callbacks: {
+            title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            }
+        }
+    };
+
+    function initCharts() {
+        const rawResiduoLabels = ['Práctica Tradicional', 'Práctica Microescala'];
+        const residuoLabelsWrapped = wrapLabels(rawResiduoLabels, 16);
+
+        const ctxResiduos = document.getElementById('residuosChart').getContext('2d');
+        new Chart(ctxResiduos, {
+            type: 'bar',
+            data: {
+                labels: residuoLabelsWrapped,
+                datasets: [{
+                    label: 'Residuos Peligrosos (mL)',
+                    data: [150, 4.5],
+                    backgroundColor: ['#f97316', '#0d9488'],
+                    borderWidth: 0,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: customTooltipConfig,
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#f1f5f9' },
+                        title: { display: true, text: 'Mililitros (mL)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        const rawCompetenciasLabels = [
+            'Informe de práctica (CE1, CE3)',
+            'Cuaderno de laboratorio (CE1, CE2)',
+            'Observación en el laboratorio (CE2, CE4)',
+            'Infografía y presentación (CE3, CE4)'
+        ];
+        const competenciasLabelsWrapped = wrapLabels(rawCompetenciasLabels, 20);
+
+        const ctxCompetencias = document.getElementById('competenciasChart').getContext('2d');
+        new Chart(ctxCompetencias, {
+            type: 'radar',
+            data: {
+                labels: competenciasLabelsWrapped,
+                datasets: [
+                    {
+                        label: 'Metodología a Microescala',
+                        data: [94, 91, 98, 96],
+                        backgroundColor: 'rgba(13, 148, 136, 0.2)',
+                        borderColor: '#0d9488',
+                        pointBackgroundColor: '#0d9488',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Práctica Tradicional',
+                        data: [72, 78, 62, 70],
+                        backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                        borderColor: '#6366f1',
+                        pointBackgroundColor: '#6366f1',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: customTooltipConfig,
+                    legend: { position: 'bottom' }
+                },
+                scales: {
+                    r: {
+                        angleLines: { color: '#f1f5f9' },
+                        grid: { color: '#e2e8f0' },
+                        pointLabels: { font: { size: 10, family: 'Plus Jakarta Sans' } },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                }
+            }
+        });
+    }
+
+    function switchTab(tabIndex) {
+        document.getElementById(`panel-${activeTab}`).classList.add('hidden');
+        document.getElementById(`tab-${activeTab}`).className = "px-5 py-2.5 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 bg-slate-800 text-slate-300 hover:text-white";
+        
+        activeTab = tabIndex;
+        
+        document.getElementById(`panel-${activeTab}`).classList.remove('hidden');
+        document.getElementById(`tab-${activeTab}`).className = "px-5 py-2.5 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 bg-teal-600 text-white shadow-md";
+        
+        if (activeTab === 1) {
+            initPolimeroSimulation();
+        } else if (activeTab === 3) {
+            initPrecipitationSimulation();
+        }
+    }
+
+    let canvasPolimero, ctxPolimero;
+    let polymerState = "sol"; 
+    let gelProgress = 0;
+    let polimeroAnimationId;
+
+    function initPolimeroSimulation() {
+        canvasPolimero = document.getElementById('canvas-polimero');
+        if (!canvasPolimero) return;
+        ctxPolimero = canvasPolimero.getContext('2d');
+        
+        const resizeCanvas = () => {
+            canvasPolimero.width = canvasPolimero.parentElement.clientWidth;
+            canvasPolimero.height = canvasPolimero.parentElement.clientHeight;
+        };
+        resizeCanvas();
+        
+        if (polimeroAnimationId) cancelAnimationFrame(polimeroAnimationId);
+        
+        let chains = [];
+        for (let i = 0; i < 4; i++) {
+            chains.push({
+                y: 50 + i * 50,
+                amplitude: 15,
+                frequency: 0.02,
+                speed: 0.02,
+                offset: i * 20
+            });
+        }
+        
+        let calciumIons = [];
+        
+        function draw() {
+            ctxPolimero.clearRect(0, 0, canvasPolimero.width, canvasPolimero.height);
+            
+            if (polymerState === "gel" && gelProgress < 1) {
+                gelProgress += 0.01;
+            } else if (polymerState === "sol" && gelProgress > 0) {
+                gelProgress -= 0.01;
+            }
+            
+            ctxPolimero.strokeStyle = 'rgba(13, 148, 136, 0.8)';
+            ctxPolimero.lineWidth = 4 + (gelProgress * 2);
+            
+            chains.forEach((chain, idx) => {
+                ctxPolimero.beginPath();
+                for (let x = 0; x < canvasPolimero.width; x++) {
+                    let currentY = chain.y;
+                    if (gelProgress > 0) {
+                        let targetY = 30 + idx * 60;
+                        currentY = chain.y + (targetY - chain.y) * gelProgress;
+                    }
+                    const dynamicAmp = chain.amplitude * (1 - gelProgress * 0.8);
+                    const y = currentY + Math.sin(x * chain.frequency + chain.offset) * dynamicAmp;
+                    if (x === 0) {
+                        ctxPolimero.moveTo(x, y);
+                    } else {
+                        ctxPolimero.lineTo(x, y);
+                    }
+                }
+                ctxPolimero.stroke();
+                
+                if (gelProgress < 0.5) {
+                    ctxPolimero.fillStyle = 'rgba(239, 68, 68, 0.9)';
+                    for (let x = 40; x < canvasPolimero.width; x += 80) {
+                        let currentY = chain.y;
+                        const dynamicAmp = chain.amplitude * (1 - gelProgress * 0.8);
+                        const y = currentY + Math.sin(x * chain.frequency + chain.offset) * dynamicAmp;
+                        ctxPolimero.beginPath();
+                        ctxPolimero.arc(x, y + 6, 4, 0, Math.PI * 2);
+                        ctxPolimero.fill();
+                    }
+                }
+            });
+            
+            if (polymerState === "gel") {
+                if (calciumIons.length === 0) {
+                    for (let x = 60; x < canvasPolimero.width; x += 80) {
+                        calciumIons.push({
+                            x: x,
+                            y: -20,
+                            targetY: 60,
+                            alpha: 0
+                        });
+                        calciumIons.push({
+                            x: x + 40,
+                            y: -20,
+                            targetY: 120,
+                            alpha: 0
+                        });
+                    }
+                }
+                
+                calciumIons.forEach(ion => {
+                    if (ion.y < ion.targetY) {
+                        ion.y += 3;
+                    }
+                    if (ion.alpha < 1) {
+                        ion.alpha += 0.05;
+                    }
+                    ctxPolimero.fillStyle = `rgba(249, 115, 22, ${ion.alpha})`;
+                    ctxPolimero.beginPath();
+                    ctxPolimero.arc(ion.x, ion.y, 7, 0, Math.PI * 2);
+                    ctxPolimero.fill();
+                    
+                    ctxPolimero.strokeStyle = `rgba(255, 255, 255, ${ion.alpha * 0.8})`;
+                    ctxPolimero.lineWidth = 1.5;
+                    ctxPolimero.stroke();
+                });
+            } else {
+                calciumIons = [];
+            }
+            
+            chains.forEach(chain => {
+                chain.offset += chain.speed;
+            });
+            
+            polimeroAnimationId = requestAnimationFrame(draw);
+        }
+        draw();
+    }
+
+    function triggerGelification() {
+        polymerState = "gel";
+        document.getElementById('estado-polimero').innerHTML = "Reticulando: Los iones Ca<sup>2+</sup> (naranja) se enlazan con los carboxilos del Alginato, encajando en la 'caja de huevos'. El líquido se solidifica en un gel estable.";
+        document.getElementById('estado-polimero').className = "text-xs font-semibold text-teal-600";
+    }
+
+    function resetPolimero() {
+        polymerState = "sol";
+        document.getElementById('estado-polimero').innerHTML = "Estado actual: Disolución fluida de alginato de sodio libre (viscosa pero desordenada).";
+        document.getElementById('estado-polimero').className = "text-xs font-semibold text-orange-600";
+    }
+
+    let phLevel = 7.0;
+
+    function addAcid() {
+        phLevel = Math.max(1.0, parseFloat((phLevel - 1.5).toFixed(1)));
+        updateAcidBaseWell();
+    }
+
+    function addBase() {
+        phLevel = Math.min(14.0, parseFloat((phLevel + 1.5).toFixed(1)));
+        updateAcidBaseWell();
+    }
+
+    function updateAcidBaseWell() {
+        const display = document.getElementById('ph-display');
+        const well = document.getElementById('well-acidbase');
+        const wellText = document.getElementById('well-text');
+        const detail = document.getElementById('well-ph-detail');
+        const expl = document.getElementById('acidbase-explicacion');
+        
+        display.innerText = phLevel.toFixed(1);
+        
+        if (phLevel < 6.0) {
+            well.style.backgroundColor = "#eab308"; 
+            wellText.innerText = "Ácido";
+            detail.innerText = "(Azul de Bromotimol Amarillo)";
+            expl.innerHTML = "Alta concentración de protones libres H<sup>+</sup> (pH " + phLevel + "). El indicador capta los protones y experimenta una reorganización química que altera su espectro de absorción luminosa.";
+        } else if (phLevel > 7.6) {
+            well.style.backgroundColor = "#1d4ed8"; 
+            wellText.innerText = "Básico";
+            detail.innerText = "(Azul de Bromotimol Azul)";
+            expl.innerHTML = "Alta concentración de hidróxidos OH<sup>-</sup> (pH " + phLevel + "). Los hidróxidos retiran protones de la estructura química del indicador de pH, obligando a su transición al color azul intenso.";
+        } else {
+            well.style.backgroundColor = "#10b981"; 
+            wellText.innerText = "Gel Neutro";
+            detail.innerText = "(Azul de Bromotimol Verde)";
+            expl.innerHTML = "Iones H<sup>+</sup> y OH<sup>-</sup> equilibrados molecularmente (pH " + phLevel + "). Se ha formado H<sub>2</sub>O. El indicador azul de bromotimol permanece en su tono verde intermedio.";
+        }
+    }
+
+    let canvasPrecipitado, ctxPrecipitado;
+    let precipitationTriggered = false;
+    let precParticles = [];
+    let precAnimationId;
+
+    function initPrecipitationSimulation() {
+        canvasPrecipitado = document.getElementById('canvas-precipitacion');
+        if (!canvasPrecipitado) return;
+        ctxPrecipitado = canvasPrecipitado.getContext('2d');
+        
+        const resizeCanvas = () => {
+            canvasPrecipitado.width = canvasPrecipitado.parentElement.clientWidth;
+            canvasPrecipitado.height = canvasPrecipitado.parentElement.clientHeight;
+        };
+        resizeCanvas();
+        
+        if (precAnimationId) cancelAnimationFrame(precAnimationId);
+        
+        function draw() {
+            ctxPrecipitado.clearRect(0, 0, canvasPrecipitado.width, canvasPrecipitado.height);
+            
+            ctxPrecipitado.strokeStyle = 'rgba(74, 85, 104, 0.25)';
+            ctxPrecipitado.lineWidth = 1;
+            for (let i = 1; i < 5; i++) {
+                ctxPrecipitado.beginPath();
+                ctxPrecipitado.moveTo(0, i * 45);
+                ctxPrecipitado.lineTo(canvasPrecipitado.width, i * 45);
+                ctxPrecipitado.stroke();
+            }
+            
+            if (precipitationTriggered) {
+                if (precParticles.length < 50) {
+                    for (let i = 0; i < 2; i++) {
+                        precParticles.push({
+                            x: Math.random() * canvasPrecipitado.width,
+                            y: -10,
+                            speedY: 2 + Math.random() * 2,
+                            targetY: 50 + Math.random() * (canvasPrecipitado.height - 100),
+                            size: 3 + Math.random() * 4,
+                            trapped: false
+                        });
+                    }
+                }
+            }
+            
+            precParticles.forEach(p => {
+                if (p.y < p.targetY) {
+                    p.y += p.speedY;
+                } else {
+                    p.trapped = true;
+                }
+                
+                if (p.trapped) {
+                    ctxPrecipitado.fillStyle = 'rgba(255, 255, 255, 0.95)';
+                    ctxPrecipitado.beginPath();
+                    ctxPrecipitado.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctxPrecipitado.fill();
+                    
+                    ctxPrecipitado.strokeStyle = 'rgba(226, 232, 240, 0.4)';
+                    ctxPrecipitado.stroke();
+                } else {
+                    ctxPrecipitado.fillStyle = 'rgba(199, 210, 254, 0.8)';
+                    ctxPrecipitado.beginPath();
+                    ctxPrecipitado.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctxPrecipitado.fill();
+                }
+            });
+            
+            precAnimationId = requestAnimationFrame(draw);
+        }
+        draw();
+    }
+
+    function triggerPrecipitation() {
+        precipitationTriggered = true;
+        document.getElementById('estado-precipitado').innerHTML = "Reacción en Marcha: Los iones Ag<sup>+</sup> libres colisionan con los iones Cl<sup>-</sup> del gel. Se forman de manera confinada diminutos cristales insolubles de AgCl (blanco) que el polímero atrapa en su red.";
+        document.getElementById('estado-precipitado').className = "text-xs font-semibold text-emerald-600";
+    }
+
+    function resetPrecipitation() {
+        precipitationTriggered = false;
+        precParticles = [];
+        document.getElementById('estado-precipitado').innerHTML = "Pocillo listo: Contiene polímero hidratado cargado con Cloruro de Sodio (iones libres).";
+        document.getElementById('estado-precipitado').className = "text-xs font-semibold text-indigo-700";
+    }
+
+    function triggerRedox() {
+        const arrow = document.getElementById('electron-arrow');
+        const arrowText = document.getElementById('flow-electrons-text');
+        const gelBox = document.getElementById('box-iodine');
+        const explanation = document.getElementById('redox-explicacion');
+        
+        arrow.className = "text-2xl text-orange-400 font-bold animate-ping";
+        arrowText.innerText = "¡ENVIANDO ELECTRONES!";
+        arrowText.className = "text-[9px] text-orange-400 font-black uppercase tracking-widest";
+        
+        gelBox.style.backgroundColor = "rgba(226, 232, 240, 0.2)";
+        gelBox.innerText = "Incoloro";
+        gelBox.className = "w-16 h-16 rounded-full border-4 border-emerald-400 flex items-center justify-center text-slate-400 font-extrabold text-xs transition-all duration-1000";
+        
+        explanation.innerHTML = "La Vitamina C dona electrones al yodo (I<sub>2</sub> azul). Éste se reduce a yoduro (I<sup>-</sup>), que ya no se une al almidón. La reacción es tan rápida que el color azul oscuro se desvanece por completo.";
+        explanation.className = "text-xs font-semibold text-emerald-600";
+    }
+
+    function resetRedox() {
+        const arrow = document.getElementById('electron-arrow');
+        const arrowText = document.getElementById('flow-electrons-text');
+        const gelBox = document.getElementById('box-iodine');
+        const explanation = document.getElementById('redox-explicacion');
+        
+        arrow.className = "text-2xl";
+        arrowText.innerText = "Listo";
+        arrowText.className = "text-[9px] text-orange-400 font-bold uppercase tracking-widest";
+        
+        gelBox.style.backgroundColor = "#1e1b4b";
+        gelBox.innerText = "Azul Oscuro";
+        gelBox.className = "w-16 h-16 rounded-full border-4 border-indigo-400 flex items-center justify-center text-white font-extrabold text-xs transition-colors duration-1000";
+        
+        explanation.innerHTML = "El yodo molecular (I<sub>2</sub>) forma un complejo azul intenso atrapado en el almidón. Esperando electrones.";
+        explanation.className = "text-xs font-semibold text-slate-600";
+    }
+
+    function startMiniTest() {
+        const testBox = document.getElementById('test-box');
+        testBox.classList.remove('hidden');
+        document.getElementById('test-error-container').classList.add('hidden');
+        document.getElementById('test-q1').classList.remove('hidden');
+        document.getElementById('test-q2').classList.add('hidden');
+        document.getElementById('test-result').classList.add('hidden');
+    }
+
+    function answerQuestion(qNum, isCorrect) {
+        const errorContainer = document.getElementById('test-error-container');
+        if (!isCorrect) {
+            errorContainer.classList.remove('hidden');
+            return;
+        }
+        
+        errorContainer.classList.add('hidden');
+        
+        if (qNum === 1) {
+            document.getElementById('test-q1').classList.add('hidden');
+            document.getElementById('test-q2').classList.remove('hidden');
+        } else if (qNum === 2) {
+            document.getElementById('test-q2').classList.add('hidden');
+            document.getElementById('test-result').classList.remove('hidden');
+        }
+    }
+
+    function restartTest() {
+        startMiniTest();
+    }
+
+    window.onload = function() {
+        initCharts();
+        initPolimeroSimulation();
+    }
+</script>
+</body>
+</html>

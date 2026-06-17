@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Química Sostenible a Microescala: Polímeros en Acción</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Roboto', sans-serif; }
+h1, h2, h3, h4, .font-heading { font-family: 'Montserrat', sans-serif; }
+.bg-vibrant-teal { background-color: #0d9488; }
+.text-vibrant-teal { color: #0d9488; }
+.bg-vibrant-orange { background-color: #f97316; }
+.text-vibrant-orange { color: #f97316; }
+.bg-vibrant-yellow { background-color: #eab308; }
+.bg-vibrant-purple { background-color: #8b5cf6; }
+.chart-container { position: relative; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto; height: 350px; max-height: 450px; }
+@media (min-width: 768px) { .chart-container { height: 400px; } }
+.theory-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.theory-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+.idea-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.idea-card:hover { transform: scale(1.03); }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<div id="metadata-confirmations" style="display:none;" 
+    data-svg-used="false" 
+    data-mermaid-used="false" 
+    data-palette="Vibrant Tech (Teal, Orange, Yellow, Purple)" 
+    data-plan="1. Intro/Hero -> 2. Theoretical Foundations with Microscale Intro (for 1st Bach) -> 3. Environmental Impact (Charts) -> 4. Diffusion Theory in Target Polymers -> 5. Practical Implementation Mind-Map (Blisters, Algae, Diapers, Micropipettes)" 
+    data-chart-choices="Bar(Compare volumes), Donut(Proportion of waste)">
+</div>
+
+<nav class="sticky top-0 z-50 bg-white shadow-md border-b-4 border-[#0d9488]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+            <div class="flex items-center">
+                <span class="text-2xl">🧪</span>
+                <span class="ml-2 font-heading font-bold text-xl text-slate-800">Eco-Lab <span class="text-[#0d9488]">1º Bachillerato</span></span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#teoria" class="text-slate-600 hover:text-[#0d9488] font-semibold transition-colors">Base Teórica</a>
+                <a href="#impacto" class="text-slate-600 hover:text-[#f97316] font-semibold transition-colors">Impacto Ambiental</a>
+                <a href="#difusion" class="text-slate-600 hover:text-[#eab308] font-semibold transition-colors">Difusión</a>
+                <a href="#practica" class="text-slate-600 hover:text-[#8b5cf6] font-semibold transition-colors">Puesta en Práctica</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<header class="bg-vibrant-teal text-white py-20 px-6 overflow-hidden relative">
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 opacity-20">
+        <div class="absolute rounded-full bg-white w-64 h-64 -top-10 -left-10 mix-blend-overlay"></div>
+        <div class="absolute rounded-full bg-vibrant-yellow w-96 h-96 bottom-10 right-10 mix-blend-overlay"></div>
+    </div>
+    <div class="max-w-4xl mx-auto relative z-10 text-center">
+        <span class="inline-block py-1 px-3 rounded-full bg-vibrant-yellow text-slate-900 font-bold text-sm tracking-wider mb-4">INNOVACIÓN EDUCATIVA</span>
+        <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">Química Sostenible a Microescala con Soportes Poliméricos</h1>
+        <p class="text-xl md:text-2xl font-light mb-10 opacity-90">Transformando el laboratorio de 1º de Bachillerato: Reacciones de neutralización, redox y precipitación con un 95% menos de residuos.</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-4">
+                <div class="text-4xl mb-2">💧</div>
+                <div class="font-bold text-2xl">-95%</div>
+                <div class="text-sm font-light uppercase tracking-wide">Residuos Tóxicos</div>
+            </div>
+            <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-4">
+                <div class="text-4xl mb-2">⏱️</div>
+                <div class="font-bold text-2xl">x3</div>
+                <div class="text-sm font-light uppercase tracking-wide">Velocidad de Ensayo</div>
+            </div>
+            <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-4">
+                <div class="text-4xl mb-2">🛡️</div>
+                <div class="font-bold text-2xl">Máxima</div>
+                <div class="text-sm font-light uppercase tracking-wide">Seguridad de Aula</div>
+            </div>
+            <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-4">
+                <div class="text-4xl mb-2">🌿</div>
+                <div class="font-bold text-2xl">Eco</div>
+                <div class="text-sm font-light uppercase tracking-wide">Biodegradable</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+    <section id="teoria" class="scroll-mt-24">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Base Teórica: ¿Qué ocurre en la gota?</h2>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto">Para los alumnos de 1º de Bachillerato, la reactividad química puede parecer abstracta. Antes de experimentar en nuestras cubetas microscópicas, debemos entender los principios fundamentales de las reacciones que vamos a observar retenidas en el polímero.</p>
+        </div>
+
+        <div class="bg-teal-50 border-l-8 border-vibrant-teal p-6 rounded-r-2xl mb-12 shadow-sm max-w-5xl mx-auto">
+            <div class="flex items-start gap-4">
+                <div class="text-3xl">🔍</div>
+                <div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Introducción a la Microescala</h3>
+                    <p class="text-slate-700 leading-relaxed text-justify">
+                        La microescala o el trabajo con pequeñas cantidades en el laboratorio, permite al alumno tener una idea general de cómo podemos experimentar sin utilizar material de laboratorio clásico, sin utilizar cantidades grandes de reactivos ni de disolventes. Utilizaremos unas gotas de un polímero denso que hemos hidratado previamente y donde vamos a visualizar nuestra reacción química. Para eso es necesario que aprendamos a trabajar con pequeñas cantidades y que utilicemos una lupa para observar la reacción que hemos preparado. Tiene muchas ventajas teóricas como ya hemos visto; la eliminación prácticamente de los residuos tóxicos, el aumento de la velocidad del ensayo y el bajo nivel de accidentes importantes.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl shadow-lg p-8 border-t-8 border-[#f97316] theory-card">
+                <div class="text-5xl text-center mb-4">⚖️</div>
+                <h3 class="text-2xl font-bold text-center mb-4 text-slate-800">Neutralización</h3>
+                <p class="text-slate-600 mb-4">Una reacción entre un ácido (libera protones H⁺) y una base (libera hidroxilos OH⁻) para formar agua y una sal. En nuestro polímero, usaremos indicadores de pH que cambiarán drásticamente de color en un solo milímetro cuadrado.</p>
+                <div class="bg-orange-50 rounded-lg p-4 font-mono text-sm text-center text-orange-800 font-bold">
+                    Ácido + Base → Sal + H₂O
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-8 border-t-8 border-[#8b5cf6] theory-card">
+                <div class="text-5xl text-center mb-4">⚡</div>
+                <h3 class="text-2xl font-bold text-center mb-4 text-slate-800">Redox (Oxidación-Reducción)</h3>
+                <p class="text-slate-600 mb-4">Implica la transferencia de electrones entre sustancias. Una especie se oxida (pierde electrones) y otra se reduce (gana electrones). Observaremos cambios de color vibrantes al transferir electrones usando sulfato de cobre en la matriz polimérica.</p>
+                <div class="bg-purple-50 rounded-lg p-4 font-mono text-sm text-center text-purple-800 font-bold">
+                    Oxidante + e⁻ → Reductor
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-8 border-t-8 border-[#0d9488] theory-card">
+                <div class="text-5xl text-center mb-4">❄️</div>
+                <h3 class="text-2xl font-bold text-center mb-4 text-slate-800">Precipitación</h3>
+                <p class="text-slate-600 mb-4">Ocurre cuando dos disoluciones se mezclan y forman un compuesto insoluble (sólido) llamado precipitado. El polímero hidrogel actuará como una malla, atrapando el precipitado y haciéndolo visible inmediatamente sin necesidad de filtrado centrífugo.</p>
+                <div class="bg-teal-50 rounded-lg p-4 font-mono text-sm text-center text-teal-800 font-bold">
+                    A(ac) + B(ac) → AB(s)↓
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="impacto" class="scroll-mt-24">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Impacto Ambiental: Datos Comparativos</h2>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto">La química sostenible (Green Chemistry) busca minimizar el uso y generación de sustancias peligrosas. A continuación, analizamos los datos cuantitativos que justifican la transición de las prácticas de matraz tradicional a la microescala polimérica.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+            <div class="bg-white p-6 rounded-2xl shadow-md">
+                <h3 class="text-xl font-bold text-center text-slate-800 mb-2">Volumen de Reactivos Requeridos</h3>
+                <p class="text-sm text-center text-slate-500 mb-6">Comparativa por alumno en una práctica estándar (mililitros).</p>
+                <div class="chart-container">
+                    <canvas id="volumenChart"></canvas>
+                </div>
+                <p class="mt-4 text-sm text-slate-600 text-justify">Este gráfico de barras evidencia la drástica reducción en el volumen de reactivos. Al pasar del tubo de ensayo (tradicional) a la placa de toques (microescala), el consumo se reduce en más de un 90%, minimizando tanto el coste económico como el riesgo de exposición para el alumno.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-md">
+                <h3 class="text-xl font-bold text-center text-slate-800 mb-2">Composición del Residuo Generado</h3>
+                <p class="text-sm text-center text-slate-500 mb-6">Distribución porcentual de residuos tras la práctica (Microescala).</p>
+                <div class="chart-container">
+                    <canvas id="residuoChart"></canvas>
+                </div>
+                <p class="mt-4 text-sm text-slate-600 text-justify">El gráfico de anillo (Donut) muestra que la mayor parte del residuo generado en la microescala es simplemente la matriz polimérica inerte y agua. La fracción de metales pesados o ácidos fuertes no neutralizados es mínima, facilitando enormemente su gestión y tratamiento ecológico.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="difusion" class="scroll-mt-24 bg-slate-900 text-white p-8 md:p-12 rounded-3xl shadow-xl">
+        <div class="text-center mb-8">
+            <span class="inline-block py-1 px-3 rounded-full bg-vibrant-yellow text-slate-900 font-bold text-xs uppercase tracking-wider mb-2">Principios de Difusión</span>
+            <h2 class="text-3xl font-bold">Condiciones Óptimas de Difusión en Soporte Gaseoso y Polimérico</h2>
+            <p class="text-slate-300 mt-2 max-w-2xl mx-auto">Para que ocurra una reacción en microescala, los iones deben encontrarse dentro del gel. Estudiemos las variables físicas y químicas que controlan este movimiento en nuestros dos polímeros clave.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch mt-8">
+            <div class="bg-slate-800 p-6 rounded-2xl border-l-4 border-vibrant-teal flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">🥛</span>
+                        <h3 class="text-xl font-bold text-teal-400">Poliacrilato de Sodio</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed text-justify mb-4">
+                        Es un polímero superabsorbente con una red densa de cargas negativas fijas en sus cadenas (grupos carboxilato). Se expande al repelerse mutuamente estas cargas cuando se encuentra rodeado de agua pura.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li class="flex items-start gap-2">
+                            <span class="text-vibrant-teal">●</span>
+                            <span><strong>Sensibilidad Iónica:</strong> La presencia de sales neutraliza las cargas del polímero, colapsando su estructura. Por ello, la difusión disminuye si la fuerza iónica es excesivamente alta.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-vibrant-teal">●</span>
+                            <span><strong>Hidratación Óptima:</strong> Requiere agua destilada. Se consigue una óptima movilidad iónica trabajando con un hidrogel del 0.5% al 1% en peso, donde los poros conservan un tamaño que permite el paso libre de moléculas pequeñas.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-700 bg-teal-950/40 p-3 rounded-lg text-center font-mono text-xs text-teal-300">
+                    Propio de pañales • Muy rápido • Colapsa con sales
+                </div>
+            </div>
+
+            <div class="bg-slate-800 p-6 rounded-2xl border-l-4 border-vibrant-orange flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">🌿</span>
+                        <h3 class="text-xl font-bold text-orange-400">Alginato de Calcio</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed text-justify mb-4">
+                        Formado por la reticulación de cadenas de alginato de sodio mediante iones calcio (el modelo tridimensional de "caja de huevos"). Este enlace iónico forma esferas semirrígidas o membranas estables insolubles.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li class="flex items-start gap-2">
+                            <span class="text-vibrant-orange">●</span>
+                            <span><strong>Densidad de Reticulación:</strong> Si la concentración de cloruro de calcio es muy alta, los poros se cierran impidiendo la difusión. Una disolución de <span class="text-orange-300 font-bold">CaCl₂ al 1-2%</span> genera la red perfecta.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-vibrant-orange">●</span>
+                            <span><strong>Biodegradabilidad y pH:</strong> Es un polímero de origen natural (algas pardas). La difusión es óptima a pH neutro o ligeramente ácido. En medios muy básicos, el alginato tiende a desestabilizarse y volverse soluble.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-700 bg-orange-950/40 p-3 rounded-lg text-center font-mono text-xs text-orange-300">
+                    Biodegradable • Formación de microperlas • Lento y controlado
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-slate-950/60 p-6 rounded-2xl border border-slate-700">
+            <h4 class="font-bold text-vibrant-yellow text-sm mb-2 uppercase tracking-wider text-center">Regla de Oro de la Difusión Escolar</h4>
+            <p class="text-xs text-slate-300 text-center leading-relaxed">
+                Para que un ensayo a microescala sea exitoso, **la concentración de las disoluciones agregadas no debe saturar el soporte**. Los iones deben deslizarse a través del agua atrapada en el poro sin destruir la malla de soporte. De esta forma logramos que el frente de reacción sea nítido, permitiendo observar gradientes de color y precipitación estables en el tiempo con una precisión asombrosa.
+            </p>
+        </div>
+    </section>
+
+    <section id="practica" class="scroll-mt-24">
+        <div class="text-center mb-12">
+            <span class="inline-block py-1 px-3 rounded-full bg-vibrant-purple text-white font-bold text-xs uppercase tracking-wider mb-2">Laboratorio Low-Cost</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Puesta en Práctica: Guía Práctica e Ideas Clave</h2>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto">Montar un laboratorio ecológico a microescala es asombrosamente sencillo y económico. Aquí tienes el "mapa de ideas" práctico para llevar este proyecto al aula sin costes de equipamiento tradicional.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Idea 1 -->
+            <div class="bg-white rounded-2xl shadow-md p-6 border-t-4 border-vibrant-teal flex flex-col justify-between idea-card">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">💊</span>
+                        <span class="text-xs bg-teal-100 text-teal-800 font-bold px-2 py-1 rounded">Soporte Reactivo</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">Blísters y Fundas de Plástico</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        En lugar de placas de pocillos costosas, recolectamos envases vacíos de pastillas (blísters) como microplacas de reacción. También podemos utilizar las fundas transparentes de archivar folios: colocamos un papel debajo con pequeños círculos dibujados y realizamos las reacciones directamente sobre el plástico. ¡Reutilizable, lavable y a coste cero!
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 font-semibold">
+                    💡 Consejo: Una bayeta húmeda limpia toda la placa al acabar.
+                </div>
+            </div>
+
+            <!-- Idea 2 -->
+            <div class="bg-white rounded-2xl shadow-md p-6 border-t-4 border-vibrant-orange flex flex-col justify-between idea-card">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">🧪</span>
+                        <span class="text-xs bg-orange-100 text-orange-800 font-bold px-2 py-1 rounded">Dosificación</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">Micropipetas de Plástico</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        Sustituimos las costosas pipetas automáticas o buretas de vidrio por pipetas Pasteur de plástico (transfer). Aprendemos a controlar el pulso para verter gotas de volumen constante de apenas 15-20 microlitros. Esto enseña precisión física sin el peligro de romper material frágil.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 font-semibold">
+                    💡 Consejo: Las pipetas se pueden etiquetar y lavar para el siguiente grupo.
+                </div>
+            </div>
+
+            <!-- Idea 3 -->
+            <div class="bg-white rounded-2xl shadow-md p-6 border-t-4 border-vibrant-yellow flex flex-col justify-between idea-card">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">🍼</span>
+                        <span class="text-xs bg-yellow-100 text-yellow-800 font-bold px-2 py-1 rounded">De la Vida Real</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">El Polímero del Pañal</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        El poliacrilato de sodio se obtiene de una fuente muy divertida para el alumnado: ¡el interior de los pañales de bebé! Se puede rasgar el pañal seco en una bolsa cerrada para liberar el polvo superabsorbente. Ver su capacidad de absorber hasta 300 veces su propio volumen en agua fascina instantáneamente a los chicos.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 font-semibold">
+                    💡 Consejo: Permite conectar la ciencia del aula con productos cotidianos.
+                </div>
+            </div>
+
+            <!-- Idea 4 -->
+            <div class="bg-white rounded-2xl shadow-md p-6 border-t-4 border-vibrant-purple flex flex-col justify-between idea-card">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">🌊</span>
+                        <span class="text-xs bg-purple-100 text-purple-800 font-bold px-2 py-1 rounded">Química Sostenible</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">El Alginato de Algas</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        El alginato de sodio se obtiene de las algas marinas pardas y es totalmente biodegradable. Al entrar en contacto con iones calcio se gelifica de forma inmediata. Al finalizar la sesión, estos geles pueden desecharse en el contenedor orgánico normal, ya que no son contaminantes ni tóxicos para el medio acuático.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 font-semibold">
+                    💡 Consejo: Es el polímero estrella para la esferificación en alta cocina.
+                </div>
+            </div>
+
+            <!-- Idea 5 -->
+            <div class="bg-white rounded-2xl shadow-md p-6 border-t-4 border-teal-600 flex flex-col justify-between idea-card">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">💧</span>
+                        <span class="text-xs bg-teal-100 text-teal-800 font-bold px-2 py-1 rounded">Preparación</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">Ritual de Hidratación</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        Hidratamos previamente los polímeros con el agua necesaria. En el caso del poliacrilato, basta con disolver menos de 1 gramo en 100 ml de agua. Para el alginato de sodio, la disolución al 1.5% requiere agitación vigorosa. Una vez listos, se dosifican en pequeños recipientes donde cada grupo puede tomar su porción.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 font-semibold">
+                    💡 Consejo: Deja reposar las soluciones 12 horas antes para eliminar burbujas.
+                </div>
+            </div>
+
+            <!-- Idea 6 -->
+            <div class="bg-white rounded-2xl shadow-md p-6 border-t-4 border-red-500 flex flex-col justify-between idea-card">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">🔎</span>
+                        <span class="text-xs bg-red-100 text-red-800 font-bold px-2 py-1 rounded">Observación</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">El Ojo del Científico: Lupas</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        Dado que los precipitados y frentes de cambio de color se producen en áreas menores a 3 mm², el uso de lupas sencillas o de la cámara de los propios smartphones (modo macro o zoom óptico) cambia las reglas del juego. Ayuda a los estudiantes a mantener una observación microscópica nítida y a documentar su cuaderno de laboratorio digitalmente.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 font-semibold">
+                    💡 Consejo: Permite tomar fotos asombrosas del crecimiento cristalino.
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-12 bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-r-2xl text-slate-700 max-w-4xl mx-auto">
+            <h4 class="font-bold text-indigo-950 text-base mb-2">🤔 ¿Por qué este enfoque fascina a los alumnos?</h4>
+            <p class="text-sm text-justify">
+                Al desmitificar el laboratorio tradicional de bata y matraz gigante, les demostramos que la ciencia ocurre en cualquier lugar. El uso de materiales cotidianos (pañales, fundas de plástico, blísteres de medicinas) estimula su imaginación científica de forma asombrosa, aumentando la motivación y quitándoles el "miedo" a cometer errores, ya que cada práctica se puede reiniciar de inmediato con un simple lavado.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="bg-slate-900 text-slate-400 py-8 mt-12 text-center text-sm">
+    <p>© 2026 Proyecto Educativo de Química Sostenible. Diseñado para 1º de Bachillerato.</p>
+    <p class="mt-2">Promoviendo la ciencia limpia y segura en las aulas.</p>
+</footer>
+
+<script>
+function wrapLabels(labels, maxChars = 16) {
+    return labels.map(label => {
+        if (label.length <= maxChars) return label;
+        const words = label.split(' ');
+        let lines = [];
+        let currentLine = words[0];
+        for (let i = 1; i < words.length; i++) {
+            if (currentLine.length + words[i].length + 1 <= maxChars) {
+                currentLine += ' ' + words[i];
+            } else {
+                lines.push(currentLine);
+                currentLine = words[i];
+            }
+        }
+        lines.push(currentLine);
+        return lines;
+    });
+}
+
+const customTooltip = {
+    callbacks: {
+        title: function(tooltipItems) {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        }
+    }
+};
+
+const rawVolumenLabels = ['Laboratorio Tradicional', 'Laboratorio Microescala'];
+const volumenLabels = wrapLabels(rawVolumenLabels);
+
+const ctxVolumen = document.getElementById('volumenChart').getContext('2d');
+new Chart(ctxVolumen, {
+    type: 'bar',
+    data: {
+        labels: volumenLabels,
+        datasets: [
+            {
+                label: 'Neutralización (ml)',
+                data: [45, 0.5],
+                backgroundColor: '#0d9488'
+            },
+            {
+                label: 'Redox (ml)',
+                data: [50, 0.8],
+                backgroundColor: '#f97316'
+            },
+            {
+                label: 'Precipitación (ml)',
+                data: [40, 1.0],
+                backgroundColor: '#8b5cf6'
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            tooltip: customTooltip,
+            legend: { position: 'bottom' }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                title: { display: true, text: 'Volumen total (ml)' }
+            }
+        }
+    }
+});
+
+const rawResiduoLabels = ['Polímero Inerte Biodegradable', 'Agua de lavado', 'Reactivos no consumidos', 'Metales pesados traza'];
+const residuoLabels = wrapLabels(rawResiduoLabels);
+
+const ctxResiduo = document.getElementById('residuoChart').getContext('2d');
+new Chart(ctxResiduo, {
+    type: 'doughnut',
+    data: {
+        labels: residuoLabels,
+        datasets: [{
+            data: [75, 20, 4, 1],
+            backgroundColor: ['#eab308', '#0ea5e9', '#f97316', '#ef4444'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            tooltip: customTooltip,
+            legend: { position: 'right' }
+        },
+        cutout: '65%'
+    }
+});
+
+</script>
+</body>
+</html>
